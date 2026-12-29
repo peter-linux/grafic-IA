@@ -1,0 +1,38 @@
+// mision de hoy crear una pantalla en negro
+
+#include <iostream> // usar para imprimir en pantalla
+#include <string> // usar para guardar texto
+#include <SFML/Graphics.hpp>
+
+//int = numero
+//double = numero + decimal
+//char = letra
+//bool = true o false
+//string = guardar texto
+
+int main(){
+    std::string nombre;
+    std::cout << "peter? "; 
+    std::cin >> nombre;
+    char A = 0;
+    std::cout << "peter " << nombre << std::endl;
+    std::cout << 0 << " " << 0 << " " << 0 << std::endl;
+    std::cout << 0 << " " << 0 << " " << 0 << std::endl;
+    std::cout << 0 << " " << 0 << " " << 0 << std::endl;
+
+    sf::RenderWindow ventana(sf::VideoMode(500, 500), "Ventana negra");
+
+    while (ventana.isOpen()) {
+        sf::Event evento;
+        while (ventana.pollEvent(evento)) {
+            if (evento.type == sf::Event::Closed) {
+                ventana.close();
+            }
+        }
+
+        ventana.clear(sf::Color::Black);
+        ventana.display();
+    }
+
+    return 0;
+}
